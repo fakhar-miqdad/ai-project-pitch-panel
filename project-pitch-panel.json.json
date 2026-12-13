@@ -1,0 +1,1093 @@
+{
+  "name": "Project Pitch Panel",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Pitch Your Project",
+        "formDescription": "Apna project pitch karein. Hamara panel (Investor, Senior Dev, Marketing) isay review karega.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Name",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Email",
+              "fieldType": "email",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Project Title",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Project Description",
+              "fieldType": "textarea",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Tech Stack",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Target Market"
+            },
+            {
+              "fieldLabel": "Funding Ask",
+              "placeholder": "e.g. 500,000 PKR"
+            }
+          ]
+        },
+        "options": {
+          "respondWithOptions": {
+            "values": {
+              "formSubmittedText": "Shukriya! Panel aapka project review kar raha hai. Result jald Discord par aayega."
+            }
+          }
+        }
+      },
+      "id": "21d75236-f0c6-47ba-ab72-c71212d82f09",
+      "name": "Project Pitch Form",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.8,
+      "position": [
+        112,
+        848
+      ],
+      "webhookId": "509af7f9-5b1e-4c4b-a965-9655a1e838b9"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1IPiPeDt61x03HQergqvTOkIPRmiSkwtf0PX7JL0c9W0",
+          "mode": "list",
+          "cachedResultName": "Project Pitches",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1IPiPeDt61x03HQergqvTOkIPRmiSkwtf0PX7JL0c9W0/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Projects",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1IPiPeDt61x03HQergqvTOkIPRmiSkwtf0PX7JL0c9W0/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name": "={{ $json.Name }}",
+            "Email": "={{ $json.Email }}",
+            "Project Title": "={{ $json['Project Title'] }}",
+            "Project Description": "={{ $json['Project Description'] }}",
+            "Tech Stack": "={{ $json['Tech Stack'] }}",
+            "Target Market": "={{ $json['Target Market'] }}",
+            "Funding Ask": "={{ $json['Funding Ask'] }}",
+            "submittedAt": "={{ $json.submittedAt }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Project Title",
+              "displayName": "Project Title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Project Description",
+              "displayName": "Project Description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Tech Stack",
+              "displayName": "Tech Stack",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Target Market",
+              "displayName": "Target Market",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Funding Ask",
+              "displayName": "Funding Ask",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "submittedAt",
+              "displayName": "submittedAt",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "fa5794a3-d7dc-429c-a944-7f35416a3f96",
+      "name": "Save Project to Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        320,
+        832
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "3LQCyB7tETux8yrp",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Project Title: {{ $('Project Pitch Form').item.json['Project Title'] }}\nStudent: {{ $('Project Pitch Form').item.json['Name'] }}\nDescription: {{ $('Project Pitch Form').item.json['Project Description'] }}\nTech Stack: {{ $('Project Pitch Form').item.json['Tech Stack'] }}\nTarget Market: {{ $('Project Pitch Form').item.json['Target Market'] }}\nFunding Ask: {{ $('Project Pitch Form').item.json['Funding Ask'] }}",
+        "hasOutputParser": true,
+        "messages": {
+          "messageValues": [
+            {
+              "message": "You are a sharp, witty startup investor (Shark Tank style). Judge this student project purely on investment potential: business model, scalability, revenue chances, and whether the funding ask makes sense. Give a score from 0 to 10 and one funny but constructive roast line (Roman Urdu/English mix is fine)."
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "id": "29c50773-bb7e-431e-b154-2702978e0d0a",
+      "name": "Funding Investor",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        496,
+        512
+      ]
+    },
+    {
+      "parameters": {
+        "options": {
+          "temperature": 0.7
+        }
+      },
+      "id": "4c598ec9-e977-46ef-ba42-582f68053a25",
+      "name": "Gemini Investor",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        496,
+        688
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": "sCFWcWlMntGCm5vn",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\"score\": 7, \"roast\": \"Idea acha hai, lekin revenue model abhi khwab mein hai.\"}"
+      },
+      "id": "4119e6a1-2cc0-4bab-ab96-d34a397b84d1",
+      "name": "Investor Output",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        624,
+        688
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "i1",
+              "name": "investorScore",
+              "value": "={{ $json.output.score }}",
+              "type": "number"
+            },
+            {
+              "id": "i2",
+              "name": "investorRoast",
+              "value": "={{ $json.output.roast }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "d12c696f-2a7e-4668-abe8-b7bbcffe25af",
+      "name": "Investor Result",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        768,
+        592
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Project Title: {{ $('Project Pitch Form').item.json['Project Title'] }}\nStudent: {{ $('Project Pitch Form').item.json['Name'] }}\nDescription: {{ $('Project Pitch Form').item.json['Project Description'] }}\nTech Stack: {{ $('Project Pitch Form').item.json['Tech Stack'] }}\nTarget Market: {{ $('Project Pitch Form').item.json['Target Market'] }}\nFunding Ask: {{ $('Project Pitch Form').item.json['Funding Ask'] }}",
+        "hasOutputParser": true,
+        "messages": {
+          "messageValues": [
+            {
+              "message": "You are a brutally honest senior software engineer. Judge this student project on technical quality: feasibility, tech stack choice, architecture, complexity, and originality. Give a score from 0 to 10, one funny roast line, and a short technical review text (2-3 sentences)."
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "id": "3b67c67d-ad7d-40bb-a5b2-53a7a8150d7e",
+      "name": "Senior Dev",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        496,
+        800
+      ]
+    },
+    {
+      "parameters": {
+        "options": {
+          "temperature": 0.7
+        }
+      },
+      "id": "0a2f49ce-cbde-464e-a6b5-0a1741bc09fb",
+      "name": "Gemini Senior Dev",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        496,
+        976
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": "sCFWcWlMntGCm5vn",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\"score\": 6, \"roast\": \"Stack itna bara hai jaise to-do app ke liye Kubernetes.\", \"text\": \"Feasible project hai, lekin database design aur auth par kaam chahiye.\"}"
+      },
+      "id": "0b393a37-70db-4cb4-b194-a0d630b1a0ee",
+      "name": "Dev Output",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        640,
+        976
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d1",
+              "name": "devScore",
+              "value": "={{ $json.output.score }}",
+              "type": "number"
+            },
+            {
+              "id": "d2",
+              "name": "devRoast",
+              "value": "={{ $json.output.roast }}",
+              "type": "string"
+            },
+            {
+              "id": "d3",
+              "name": "devText",
+              "value": "={{ $json.output.text }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "7bc55fea-4540-45f4-8756-91984d33f33a",
+      "name": "Dev Result",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        768,
+        800
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Project Title: {{ $('Project Pitch Form').item.json['Project Title'] }}\nStudent: {{ $('Project Pitch Form').item.json['Name'] }}\nDescription: {{ $('Project Pitch Form').item.json['Project Description'] }}\nTech Stack: {{ $('Project Pitch Form').item.json['Tech Stack'] }}\nTarget Market: {{ $('Project Pitch Form').item.json['Target Market'] }}\nFunding Ask: {{ $('Project Pitch Form').item.json['Funding Ask'] }}",
+        "hasOutputParser": true,
+        "messages": {
+          "messageValues": [
+            {
+              "message": "You are a marketing expert. Decide whether this project is built for a real market: target audience, demand, competition, and go-to-market potential. Give a score from 0 to 10, one funny roast line, and one practical suggestion to make it more market-ready."
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "id": "e09bef37-1410-4894-99e9-3d74b084ef0f",
+      "name": "Marketing Agent",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        496,
+        1088
+      ]
+    },
+    {
+      "parameters": {
+        "options": {
+          "temperature": 0.7
+        }
+      },
+      "id": "6e8fdf3d-444b-4abc-87cf-ccce9e14da3c",
+      "name": "Gemini Marketing",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        496,
+        1264
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": "sCFWcWlMntGCm5vn",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\"score\": 8, \"roast\": \"Market hai, bas aap ke ilawa kisi ko pata nahi.\", \"suggestion\": \"University students ke liye free tier launch karein.\"}"
+      },
+      "id": "e04515c2-400d-4553-86b1-7209d5ba645e",
+      "name": "Marketing Output",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        640,
+        1264
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "m1",
+              "name": "marketingScore",
+              "value": "={{ $json.output.score }}",
+              "type": "number"
+            },
+            {
+              "id": "m2",
+              "name": "marketingRoast",
+              "value": "={{ $json.output.roast }}",
+              "type": "string"
+            },
+            {
+              "id": "m3",
+              "name": "marketingSuggestion",
+              "value": "={{ $json.output.suggestion }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "a963a68e-756c-4df7-8a8c-13b902a8a7cd",
+      "name": "Marketing Result",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        768,
+        1056
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "numberInputs": 3,
+        "options": {}
+      },
+      "id": "93e5e546-2272-4789-a512-4eab3db473ed",
+      "name": "Combine Reviews",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.3,
+      "position": [
+        928,
+        816
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f1",
+              "name": "finalScore",
+              "value": "={{ Math.round((($json.investorScore + $json.devScore + $json.marketingScore) / 3) * 10) / 10 }}",
+              "type": "number"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "5edfa64a-ab4d-455c-83c6-8b33359b9517",
+      "name": "Final Score",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1136,
+        800
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Project Title: {{ $('Project Pitch Form').item.json['Project Title'] }}\nStudent: {{ $('Project Pitch Form').item.json['Name'] }}\nDescription: {{ $('Project Pitch Form').item.json['Project Description'] }}\nTech Stack: {{ $('Project Pitch Form').item.json['Tech Stack'] }}\nTarget Market: {{ $('Project Pitch Form').item.json['Target Market'] }}\nFunding Ask: {{ $('Project Pitch Form').item.json['Funding Ask'] }}\n\nPanel reviews:\n- Investor: {{ $json.investorScore }}/10 - {{ $json.investorRoast }}\n- Senior Dev: {{ $json.devScore }}/10 - {{ $json.devRoast }} | {{ $json.devText }}\n- Marketing: {{ $json.marketingScore }}/10 - {{ $json.marketingRoast }} | Suggestion: {{ $json.marketingSuggestion }}\nFinal Score: {{ $json.finalScore }}/10\nDecision: {{ $json.finalScore >= 7.5 ? 'FUNDING' : ($json.finalScore >= 5 ? 'OFFER (buy the idea)' : 'REJECT') }}",
+        "hasOutputParser": true,
+        "messages": {
+          "messageValues": [
+            {
+              "message": "You are the head of the pitch panel. The decision is already fixed (shown in the input) - do not change it. Write: result (one-line verdict), roastLines (2-3 funny combined roast lines from the panel), reason (2-3 sentences why this decision). If decision is FUNDING, fill fundingAmount (in PKR, realistic for a student project) and equity (percent). If decision is OFFER, fill offerPrice (in PKR) to buy the idea outright. Leave unused fields as empty strings."
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "id": "b5c72e84-00fe-4b91-b828-fc7a1183ef77",
+      "name": "Final Verdict",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        1360,
+        800
+      ]
+    },
+    {
+      "parameters": {
+        "options": {
+          "temperature": 0.7
+        }
+      },
+      "id": "622ba943-50e5-4784-bc66-b368fe6f8901",
+      "name": "Gemini Final Judge",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        1376,
+        1024
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": "sCFWcWlMntGCm5vn",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\"result\": \"Panel is impressed!\", \"roastLines\": \"Line 1. Line 2.\", \"reason\": \"Strong tech and clear market.\", \"fundingAmount\": \"500,000 PKR\", \"equity\": \"10%\", \"offerPrice\": \"\"}"
+      },
+      "id": "5c9985ee-f8ee-4b18-ad5b-ba7c0a5d4ddc",
+      "name": "Verdict Output",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        1504,
+        1024
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 1
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('Final Score').item.json.finalScore }}",
+                    "operator": {
+                      "type": "number",
+                      "operation": "gte"
+                    },
+                    "rightValue": 7.5
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Funding"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 1
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('Final Score').item.json.finalScore }}",
+                    "operator": {
+                      "type": "number",
+                      "operation": "gte"
+                    },
+                    "rightValue": 5
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Offer"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra",
+          "renameFallbackOutput": "Reject"
+        }
+      },
+      "id": "3d8adf66-339b-4413-98ba-5aec8db2d8eb",
+      "name": "Funding, Offer or Reject?",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [
+        1712,
+        784
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "fundingMsg-1",
+              "name": "message",
+              "value": "=FUNDING APPROVED\nProject: {{ $('Project Pitch Form').item.json['Project Title'] }}\nStudent: {{ $('Project Pitch Form').item.json['Name'] }}\nFinal Score: {{ $('Final Score').item.json.finalScore }}/10\n\nRoast:\n{{ $json.output.roastLines }}\n\nFunding: {{ $json.output.fundingAmount }}\nEquity: {{ $json.output.equity }}\nReason: {{ $json.output.reason }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "de11238f-0562-4083-bea3-5d01200eeb07",
+      "name": "Funding Message",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1936,
+        512
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "YOUR_DISCORD_WEBHOOK_URL",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ content: String($json.message).slice(0, 2000) }) }}",
+        "options": {}
+      },
+      "id": "a63325aa-cc6b-4e76-9560-6cf5a3ce8625",
+      "name": "Send Funding to Discord",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        2160,
+        512
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "offerMsg-1",
+              "name": "message",
+              "value": "=IDEA OFFER\nProject: {{ $('Project Pitch Form').item.json['Project Title'] }}\nStudent: {{ $('Project Pitch Form').item.json['Name'] }}\nFinal Score: {{ $('Final Score').item.json.finalScore }}/10\n\nRoast:\n{{ $json.output.roastLines }}\n\nOffer Price: {{ $json.output.offerPrice }}\nReason: {{ $json.output.reason }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "1d967ee3-51b3-45b2-879a-cbbb629c8822",
+      "name": "Offer Message",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1936,
+        848
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "YOUR_DISCORD_WEBHOOK_URL",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ content: String($json.message).slice(0, 2000) }) }}",
+        "options": {}
+      },
+      "id": "ad76e3c5-827a-4555-be84-69076a45b0e2",
+      "name": "Send Offer to Discord",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        2160,
+        848
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "rejectMsg-1",
+              "name": "message",
+              "value": "=REJECTED\nProject: {{ $('Project Pitch Form').item.json['Project Title'] }}\nStudent: {{ $('Project Pitch Form').item.json['Name'] }}\nFinal Score: {{ $('Final Score').item.json.finalScore }}/10\n\nRoast:\n{{ $json.output.roastLines }}\n\nReason: {{ $json.output.reason }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "a414b306-924a-4e7d-9497-9f892e5a42a2",
+      "name": "Rejection Message",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1936,
+        1184
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "YOUR_DISCORD_WEBHOOK_URL",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ content: String($json.message).slice(0, 2000) }) }}",
+        "options": {}
+      },
+      "id": "17420c24-a161-47e5-b8b8-055576247b7c",
+      "name": "Send Rejection to Discord",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        2160,
+        1184
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Project Pitch Form": {
+      "main": [
+        [
+          {
+            "node": "Save Project to Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Project to Sheet": {
+      "main": [
+        [
+          {
+            "node": "Funding Investor",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Senior Dev",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Marketing Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Funding Investor": {
+      "main": [
+        [
+          {
+            "node": "Investor Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini Investor": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Funding Investor",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Investor Output": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Funding Investor",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Investor Result": {
+      "main": [
+        [
+          {
+            "node": "Combine Reviews",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Senior Dev": {
+      "main": [
+        [
+          {
+            "node": "Dev Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini Senior Dev": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Senior Dev",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Dev Output": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Senior Dev",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Dev Result": {
+      "main": [
+        [
+          {
+            "node": "Combine Reviews",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Marketing Agent": {
+      "main": [
+        [
+          {
+            "node": "Marketing Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini Marketing": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Marketing Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Marketing Output": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Marketing Agent",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Marketing Result": {
+      "main": [
+        [
+          {
+            "node": "Combine Reviews",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Combine Reviews": {
+      "main": [
+        [
+          {
+            "node": "Final Score",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Final Score": {
+      "main": [
+        [
+          {
+            "node": "Final Verdict",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Final Verdict": {
+      "main": [
+        [
+          {
+            "node": "Funding, Offer or Reject?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini Final Judge": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Final Verdict",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verdict Output": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Final Verdict",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Funding, Offer or Reject?": {
+      "main": [
+        [
+          {
+            "node": "Funding Message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Offer Message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Rejection Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Funding Message": {
+      "main": [
+        [
+          {
+            "node": "Send Funding to Discord",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Offer Message": {
+      "main": [
+        [
+          {
+            "node": "Send Offer to Discord",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rejection Message": {
+      "main": [
+        [
+          {
+            "node": "Send Rejection to Discord",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "273071e6-825a-4066-987c-c844555c4498",
+  "meta": {
+    "instanceId": "77a2360e931dd373cc932941cf5817117c79c151d64fa22ec9f5f86d0b85bfb6"
+  },
+  "nodeGroups": [
+    {
+      "id": "40445534-2da4-4dca-8d10-f79c2f0f16a4",
+      "name": "Panel reviews project",
+      "nodeIds": [
+        "fa5794a3-d7dc-429c-a944-7f35416a3f96",
+        "29c50773-bb7e-431e-b154-2702978e0d0a",
+        "3b67c67d-ad7d-40bb-a5b2-53a7a8150d7e",
+        "e09bef37-1410-4894-99e9-3d74b084ef0f",
+        "d12c696f-2a7e-4668-abe8-b7bbcffe25af",
+        "7bc55fea-4540-45f4-8756-91984d33f33a",
+        "a963a68e-756c-4df7-8a8c-13b902a8a7cd",
+        "93e5e546-2272-4789-a512-4eab3db473ed",
+        "4c598ec9-e977-46ef-ba42-582f68053a25",
+        "0a2f49ce-cbde-464e-a6b5-0a1741bc09fb",
+        "6e8fdf3d-444b-4abc-87cf-ccce9e14da3c",
+        "4119e6a1-2cc0-4bab-ab96-d34a397b84d1",
+        "0b393a37-70db-4cb4-b194-a0d630b1a0ee",
+        "e04515c2-400d-4553-86b1-7209d5ba645e"
+      ],
+      "description": "Saves each pitch, then Investor, Senior Dev and Marketing judges each give a score and roast in parallel"
+    },
+    {
+      "id": "6f7a4f3f-d4fd-4027-b9f1-c4687c7e9e2a",
+      "name": "Decide final verdict",
+      "nodeIds": [
+        "5edfa64a-ab4d-455c-83c6-8b33359b9517",
+        "b5c72e84-00fe-4b91-b828-fc7a1183ef77",
+        "3d8adf66-339b-4413-98ba-5aec8db2d8eb",
+        "622ba943-50e5-4784-bc66-b368fe6f8901",
+        "5c9985ee-f8ee-4b18-ad5b-ba7c0a5d4ddc"
+      ],
+      "description": "Averages the three scores: 7.5+ gets funding, 5+ gets an offer for the idea, below 5 is rejected"
+    },
+    {
+      "id": "601d9bc6-f7cc-41b9-8fb7-1d1222903c82",
+      "name": "Send funding offer",
+      "nodeIds": [
+        "de11238f-0562-4083-bea3-5d01200eeb07",
+        "a63325aa-cc6b-4e76-9560-6cf5a3ce8625"
+      ],
+      "description": "Posts funding amount, equity, reason and score to Discord"
+    },
+    {
+      "id": "9def441b-03b6-472e-bb5d-2d005ec861ea",
+      "name": "Send idea purchase offer",
+      "nodeIds": [
+        "1d967ee3-51b3-45b2-879a-cbbb629c8822",
+        "ad76e3c5-827a-4555-be84-69076a45b0e2"
+      ],
+      "description": "Posts the price offered for the idea, reason and score to Discord"
+    },
+    {
+      "id": "4f6b38be-bc63-4c92-ace6-dff0a1dcc1a0",
+      "name": "Send rejection",
+      "nodeIds": [
+        "a414b306-924a-4e7d-9497-9f892e5a42a2",
+        "17420c24-a161-47e5-b8b8-055576247b7c"
+      ],
+      "description": "Posts the rejection reason, roast and score to Discord"
+    }
+  ],
+  "id": "lNlZI2k9nZt26XMc",
+  "tags": []
+}
